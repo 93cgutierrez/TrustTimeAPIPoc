@@ -44,18 +44,14 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             // Handle button click
             val date: String = TrustTimeApiApp.trustedTimeClient
                 ?.computeCurrentUnixEpochMillis().toString()
-            Log.i(_TAG, "date: $date")
+            val currentDate: String = System.currentTimeMillis().toString()
+            Log.i(_TAG, "date: $date currentDate: $currentDate")
         },
         modifier = modifier
             .padding(16.dp)
-            .fillMaxSize()
     ) {
         Text(text = "Click Me")
     }
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
 }
 
 @Preview(showBackground = true)
